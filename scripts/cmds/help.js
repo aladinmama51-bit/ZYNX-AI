@@ -125,7 +125,7 @@ ${cmd.config.longDescription || cmd.config.shortDescription || "No description"}
     msg += `
 ╭━━━━━━━━━━━━━━━━━━╮
 ⌁ ${prefix}help <command>
-⌁ 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐙𝐘𝐍𝐗
+⌁ 𝐙𝐘𝐍𝐗 AI
 ╰━━━━━━━━━━━━━━━━━━╯`;
 
     const gifURLs = [
