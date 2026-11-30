@@ -12,6 +12,30 @@ function formatBalance(num) {
   return num.toFixed(0);
 }
 
+function getRawBalance(userData) {
+  if (typeof userData?.money === "number" && !Number.isNaN(userData.money)) {
+    return Math.max(0, Math.floor(userData.money));
+  }
+  if (typeof userData?.data?.money === "number" && !Number.isNaN(userData.data.money)) {
+    return Math.max(0, Math.floor(userData.data.money));
+  }
+  return 100;
+}
+
+async function saveRawBalance(usersData, uid, amount, existingData = null) {
+  const clean = Math.max(0, Math.floor(amount));
+  const current = existingData || (await usersData.get(uid)) || {};
+  await usersData.set(uid, {
+    money: clean,
+    exp: current.exp || 0,
+    data: {
+      ...(current.data || {}),
+      money: clean
+    }
+  });
+  return clean;
+}
+
 function roundRect(ctx, x, y, w, h, r, fill = false, stroke = false) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -34,7 +58,12 @@ async function drawCard({ userID, userName, balance }) {
   let avatar = null;
   try {
     const picURL = `https://graph.facebook.com/${userID}/picture?height=1500&width=1500&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
-    const response = await axios({ url: picURL, method: "GET", responseType: "arraybuffer" });
+    const response = await axios({
+      url: picURL,
+      method: "GET",
+      responseType: "arraybuffer",
+      timeout: 15000
+    });
     avatar = await loadImage(response.data);
   } catch (err) {
     console.log("Avatar Load Failed:", err.message);
@@ -61,11 +90,11 @@ async function drawCard({ userID, userName, balance }) {
 
   ctx.font = "bold 34px Arial";
   ctx.fillStyle = "#ffffff";
-  ctx.fillText("GOAT NATIONAL BANK", 60, 80);
+  ctx.fillText("ZYNX NATIONAL BANK", 60, 80);
 
   ctx.font = "16px Arial";
-  ctx.fillStyle = "rgba(255,255,255,0.6)";
-  ctx.fillText("PREMIUM ECONOMY CARD", 60, 105);
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.fillText("ZYNX AI • PREMIUM ECONOMY CARD", 60, 105);
 
   const chipGrad = ctx.createLinearGradient(60, 140, 150, 205);
   chipGrad.addColorStop(0, "#f4d97a");
@@ -142,89 +171,116 @@ async function drawCard({ userID, userName, balance }) {
 async function sendCard({ api, threadID, messageID, userID, userName, balance }) {
   const buffer = await drawCard({ userID, userName, balance });
   const cachePath = path.join(__dirname, "cache");
-  if (!fs.existsSync(cachePath)) fs.mkdirSync(cachePath);
-  const filePath = path.join(cachePath, `balance_${userID}.png`);
+  if (!fs.existsSync(cachePath)) fs.mkdirSync(cachePath, { recursive: true });
+  const filePath = path.join(cachePath, `balance_${userID}_${Date.now()}.png`);
   fs.writeFileSync(filePath, buffer);
 
-  await api.sendMessage({ attachment: fs.createReadStream(filePath) }, threadID, messageID);
-
-  setTimeout(() => { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); }, 10000);
+  try {
+    await api.sendMessage({ attachment: fs.createReadStream(filePath) }, threadID, messageID);
+  } finally {
+    setTimeout(() => {
+      try {
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      } catch (_) {}
+    }, 5000);
+  }
 }
 
 function getTargetID({ event, args }) {
-  if (event.messageReply) return event.messageReply.senderID;
+  if (event.messageReply?.senderID) return String(event.messageReply.senderID);
   if (event.mentions && Object.keys(event.mentions).length > 0) {
-    return Object.keys(event.mentions)[0];
+    return String(Object.keys(event.mentions)[0]);
   }
   const lastArg = args[args.length - 1];
-  if (lastArg && /^\d{6,}$/.test(lastArg)) return lastArg;
+  if (lastArg && /^\d{6,}$/.test(lastArg)) return String(lastArg);
   return null;
 }
 
 module.exports.config = {
   name: "balance",
   aliases: ["bal"],
-  version: "9.0",
-  author: "MOHAMMAD AKASH",
+  version: "9.1",
+  author: "ZYNX",
   countDown: 5,
   role: 0,
-  shortDescription: "Real Bank Card",
+  shortDescription: {
+    en: "ZYNX AI Bank Card"
+  },
+  longDescription: {
+    en: "Show ZYNX AI balance card or transfer money to another user"
+  },
   category: "economy",
-  usages: "[@mention | reply] | transfer <amount> [@mention | reply]",
-  description: "Show balance card or transfer money to another user"
+  guide: {
+    en: "{pn} [@mention | reply] | {pn} transfer <amount> [@mention | reply]"
+  }
 };
 
-module.exports.onStart = async function ({ api, event, args, usersData }) {
+module.exports.onStart = async function ({ api, event, args, usersData, prefix }) {
   const { threadID, senderID, messageID } = event;
+  const activePrefix = prefix || global.GoatBot?.config?.prefix || "/";
 
   try {
     if (args[0] && args[0].toLowerCase() === "transfer") {
       const amount = parseInt(args[1], 10);
       if (!amount || amount <= 0) {
-        return api.sendMessage("Please enter a valid amount. Example: /balance transfer 10000 @friend (or reply to their message)", threadID, messageID);
+        return api.sendMessage(
+          `Please enter a valid amount. Example: ${activePrefix}balance transfer 10000 @friend (or reply to their message)`,
+          threadID,
+          messageID
+        );
       }
 
       const targetID = getTargetID({ event, args: args.slice(2) });
       if (!targetID) {
-        return api.sendMessage("Who do you want to send money to? Mention someone or reply to their message with this command.", threadID, messageID);
+        return api.sendMessage(
+          "Who do you want to send money to? Mention someone or reply to their message with this command.",
+          threadID,
+          messageID
+        );
       }
-      if (targetID === senderID) {
+      if (String(targetID) === String(senderID)) {
         return api.sendMessage("You can't transfer money to yourself.", threadID, messageID);
       }
 
       const senderData = await usersData.get(senderID);
-      const senderBalance = senderData?.data?.money ?? 100;
+      const senderBalance = getRawBalance(senderData);
 
       if (senderBalance < amount) {
-        return api.sendMessage(`Insufficient balance. Your current balance: $${formatBalance(senderBalance)}`, threadID, messageID);
+        return api.sendMessage(
+          `Insufficient balance. Your current balance: $${formatBalance(senderBalance)}`,
+          threadID,
+          messageID
+        );
       }
 
       const receiverData = await usersData.get(targetID);
-      const receiverBalance = receiverData?.data?.money ?? 100;
+      const receiverBalance = getRawBalance(receiverData);
 
-      await usersData.set(senderID, { money: senderBalance - amount }, "data");
-      await usersData.set(targetID, { money: receiverBalance + amount }, "data");
+      const newSenderBal = await saveRawBalance(usersData, senderID, senderBalance - amount, senderData);
+      const newReceiverBal = await saveRawBalance(usersData, targetID, receiverBalance + amount, receiverData);
 
-      const senderName = await usersData.getName(senderID);
-      const receiverName = await usersData.getName(targetID);
+      const senderName = (await usersData.getName(senderID)) || "Sender";
+      const receiverName = (await usersData.getName(targetID)) || "Receiver";
 
-      api.sendMessage(
-        `✅ Transfer successful!\n${senderName} ➝ ${receiverName}\nAmount: $${formatBalance(amount)}\n\nYour new balance: $${formatBalance(senderBalance - amount)}`,
+      return api.sendMessage(
+        `✅ 𝐙𝐘𝐍𝐗 𝐀𝐈 𝐓𝐑𝐀𝐍𝐒𝐅𝐄𝐑\n` +
+        `${senderName} ➝ ${receiverName}\n` +
+        `Amount: $${formatBalance(amount)}\n\n` +
+        `Your new balance: $${formatBalance(newSenderBal)}\n` +
+        `✦ Author: ZYNX`,
         threadID,
         messageID
       );
-      return;
     }
 
     const targetID = getTargetID({ event, args }) || senderID;
     const userData = await usersData.get(targetID);
-    const balance = userData?.data?.money ?? 100;
-    const userName = await usersData.getName(targetID);
+    const balance = getRawBalance(userData);
+    const userName = (await usersData.getName(targetID)) || "CARD HOLDER";
 
     await sendCard({ api, threadID, messageID, userID: targetID, userName, balance });
-
   } catch (err) {
-    console.error(err);
-    api.sendMessage("Something went wrong while running this command!", threadID, messageID);
+    console.error("Balance card error:", err);
+    return api.sendMessage("❌ Something went wrong while running this command!", threadID, messageID);
   }
 };
