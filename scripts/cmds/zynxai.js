@@ -3,7 +3,7 @@ const fs = require("fs-extra");
 const path = require("path");
 
 // এখানে তোমার Groq API Key বসাও অথবা বট থেকে "zynxai setkey gsk_..." দিয়ে সেট করো
-const DEFAULT_GROQ_KEY = process.env.GROQ_API_KEY || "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";
+const DEFAULT_GROQ_KEY = process.env.GROQ_API_KEY || "your api key";
 
 const configFile = path.join(__dirname, "cache", "zynxai_config.json");
 const cmdsDir = __dirname;
