@@ -5,9 +5,9 @@
 
 <!-- Dynamic Typing Animation -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=700&color=00FFD1&background=00000000&center=true&vCenter=true&width=780&lines=ZYNX+AI+%E2%80%94+400%2B+Built-In+Commands+%26+Canvas+Cards;Powered+by+shihabfca+%26+Goat+Bot+V2+Architecture;Owned+%26+Maintained+by+Zynx+Shihab;Fast+%E2%80%A2+Smart+%E2%80%A2+Reliable+%E2%80%A2+24%2F7+Ready" />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=700&color=0E7C86&background=00000000&center=true&vCenter=true&width=780&lines=ZYNX+AI+%E2%80%94+400%2B+Built-In+Commands+%26+Canvas+Cards;Powered+by+Zzynx-fca+%26+Goat+Bot+V2+Architecture;Owned+%26+Maintained+by+Zynx+Shihab;Fast+%E2%80%A2+Smart+%E2%80%A2+Reliable+%E2%80%A2+24%2F7+Ready" />
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=700&color=0E7C86&background=00000000&center=true&vCenter=true&width=780&lines=ZYNX+AI+%E2%80%94+400%2B+Built-In+Commands+%26+Canvas+Cards;Powered+by+shihabfca+%26+Goat+Bot+V2+Architecture;Owned+%26+Maintained+by+Zynx+Shihab;Fast+%E2%80%A2+Smart+%E2%80%A2+Reliable+%E2%80%A2+24%2F7+Ready" alt="ZYNX AI Typing" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=700&color=00FFD1&background=00000000&center=true&vCenter=true&width=780&lines=ZYNX+AI+%E2%80%94+400%2B+Built-In+Commands+%26+Canvas+Cards;Powered+by+zynx-fca+%26+Goat+Bot+V2+Architecture;Owned+%26+Maintained+by+Zynx+Shihab;Fast+%E2%80%A2+Smart+%E2%80%A2+Reliable+%E2%80%A2+24%2F7+Ready" />
+  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=700&color=0E7C86&background=00000000&center=true&vCenter=true&width=780&lines=ZYNX+AI+%E2%80%94+400%2B+Built-In+Commands+%26+Canvas+Cards;Powered+by+zynx-fca+%26+Goat+Bot+V2+Architecture;Owned+%26+Maintained+by+Zynx+Shihab;Fast+%E2%80%A2+Smart+%E2%80%A2+Reliable+%E2%80%A2+24%2F7+Ready" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=700&color=0E7C86&background=00000000&center=true&vCenter=true&width=780&lines=ZYNX+AI+%E2%80%94+400%2B+Built-In+Commands+%26+Canvas+Cards;Powered+by+zynx-fca+%26+Goat+Bot+V2+Architecture;Owned+%26+Maintained+by+Zynx+Shihab;Fast+%E2%80%A2+Smart+%E2%80%A2+Reliable+%E2%80%A2+24%2F7+Ready" alt="ZYNX AI Typing" />
 </picture>
 
 <br/>
@@ -18,7 +18,7 @@
 ![Node](https://img.shields.io/badge/Node.js-20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Base](https://img.shields.io/badge/Engine-Goat_Bot_V2-FF6B6B?style=for-the-badge&logo=javascript&logoColor=white)
 ![Owner](https://img.shields.io/badge/Owner-Zynx%20Shihab-6E40C9?style=for-the-badge&logo=github&logoColor=white)
-![FCA](https://img.shields.io/badge/FCA-shihabfca-00B4D8?style=for-the-badge&logo=npm&logoColor=white)
+![FCA](https://img.shields.io/badge/FCA-zynx--fca-00B4D8?style=for-the-badge&logo=npm&logoColor=white)
 
 <br/>
 
@@ -49,9 +49,9 @@
 
 Assalamu Alaikum! **ZYNX AI** is a high-performance, feature-packed Facebook Messenger Bot framework built on top of [Goat Bot V2](https://github.com/ntkhang03/Goat-Bot-V2) by **ntkhang03**, engineered and maintained by **Zynx Shihab**.
 
-Packed with **400+ ready-to-use commands**, custom **`node-canvas`** visual cards, automated media downloaders, high-reward economy games, and a custom **`shihabfca`** core, **ZYNX AI** is built for speed, stability, and 24/7 cloud uptime.
+Packed with **400+ ready-to-use commands**, custom **`node-canvas`** visual cards, automated media downloaders, high-reward economy games, and a custom **`zynx-fca`** core, **ZYNX AI** is built for speed, stability, and 24/7 cloud uptime.
 
-> ⚠️ **Disclaimer:** This project is developed strictly for educational and automation research purposes. Any misuse or violation of platform terms is solely the responsibility of the user.
+> ⚠️ **Disclaimer:** This project is developed strictly for educational and automation research purposes. Any misuse or violation of platform terms is solely the user's responsibility.
 
 ---
 
@@ -59,7 +59,7 @@ Packed with **400+ ready-to-use commands**, custom **`node-canvas`** visual card
 
 | Module | Capabilities & Enhancements |
 | :--- | :--- |
-| 🔌 **Custom `shihabfca` Core** | Powered by `shihabfca` for stable MQTT/HTTP sessions, reduced checkpoint risk, and fast message delivery |
+| 🔌 **Custom `zynx-fca` Core** | Powered by `zynx-fca` for stable MQTT/HTTP sessions, reduced checkpoint risk, and fast message delivery |
 | 🧩 **400+ Modular Commands** | Massive library covering AI, Music, Auto-Downloaders, Canvas Graphics, Economy, Moderation, and Fun |
 | 🎨 **`node-canvas` Visual Engine** | Dynamic dark-glassmorphism cards for `sing` tracklists, `groupinfo`, `couple` match rings, and rank profiles |
 | ⚡ **Smart Handler & No-Prefix** | Supports prefix-free triggers, admin no-prefix mode, reaction-only status flows (`⏳` → `✅`), and auto-suggestions |
