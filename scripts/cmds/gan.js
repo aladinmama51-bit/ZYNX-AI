@@ -1,97 +1,71 @@
-const fs = require("fs");
 const axios = require("axios");
-const path = require("path");
-
-let lastPlayed = -1;
 
 module.exports = {
   config: {
     name: "gan",
-    version: "1.0.2",
+    version: "1.0.3",
     role: 0,
     author: "MOHAMMAD AKASH",
-    shortDescription: "Play random song with command 🎶",
-    longDescription: "Sends a random mp3 song from preset Catbox links.",
+    shortDescription: "Play random song directly online 🎶",
+    longDescription: "Searches and sends a random song directly from online without manual links",
     category: "media",
-    guide: "{p}gan"
+    guide: "{p}gan [optional keyword]"
   },
 
-  onStart: async function({ api, event }) {
+  onStart: async function ({ api, event, args }) {
     const { threadID, messageID } = event;
 
-    const songLinks = [
-      "https://files.catbox.moe/etsdn9.mp3",
-      "https://files.catbox.moe/ayepdz.mp3",
-      "https://files.catbox.moe/oaecnx.mp3",
-      "https://files.catbox.moe/xtpf61.mp3",
-      "https://files.catbox.moe/12grz0.mp3",
-      "https://files.catbox.moe/aaqddo.mp3",
-      "https://files.catbox.moe/k3acvx.mp3",
-      "https://files.catbox.moe/nry1qv.mp3",
-      "https://files.catbox.moe/23e8u1.mp3",
-      "https://files.catbox.moe/y8dzik.mp3",
-      "https://files.catbox.moe/z9d2e6.mp3",
-      "https://files.catbox.moe/23e8u1.mp3",
-      "https://files.catbox.moe/0xscc8.mp3",
-      "https://files.catbox.moe/q4m2ad.mp3",
-      "https://files.catbox.moe/y8bg4r.mp3",
-      "https://files.catbox.moe/q61co1.mp3",
-      "https://files.catbox.moe/euq7fo.mp3",
-      "https://files.catbox.moe/x5f56o.mp3",
-      "https://files.catbox.moe/avlqok.mp3",
-      "https://files.catbox.moe/v0twt3.mp3",
-      "https://files.catbox.moe/qmpvpt.mp3"
-    ];
-
-    if (songLinks.length === 0) {
-      return api.sendMessage("❌ Nᴏ sᴏɴɢs ᴄᴏᴜʟᴅ ʙᴇ ғᴏᴜɴᴅ!", threadID, messageID);
-    }
-
-    // ⏳ React for loading
-    api.setMessageReaction("🎵", messageID, () => {}, true);
-
-    // 🎲 Random song index (avoid repeat)
-    let index;
-    do {
-      index = Math.floor(Math.random() * songLinks.length);
-    } while (index === lastPlayed && songLinks.length > 1);
-    lastPlayed = index;
-
-    const url = songLinks[index];
-    const filePath = path.join(__dirname, `/cache/song_${index}.mp3`);
+    // ⌛ React for loading
+    api.setMessageReaction("🎶", messageID, () => {}, true);
 
     try {
-      const response = await axios({
-        url,
+      // User kichu likhle oita search korbe, na dile random word/letter diye khujbe
+      const keywords = ["love", "chill", "night", "vibe", "sad", "beats", "acoustic", "pop", "lofi", "melody"];
+      const query = args && args.length > 0
+        ? args.join(" ")
+        : keywords[Math.floor(Math.random() * keywords.length)];
+
+      const res = await axios.get("https://itunes.apple.com/search", {
+        params: {
+          term: query,
+          media: "music",
+          entity: "song",
+          limit: 25
+        }
+      });
+
+      // Je song gulo te direct audio preview URL ache ogulo filter kora
+      const tracks = (res.data.results || []).filter(item => item.previewUrl);
+
+      if (tracks.length === 0) {
+        api.setMessageReaction("❌", messageID, () => {}, true);
+        return api.sendMessage("❌ Online-e kono gan pawa jayni! Abar try koro.", threadID, messageID);
+      }
+
+      const picked = tracks[Math.floor(Math.random() * tracks.length)];
+
+      // Audio file-ta stream hisebe download kore pathano
+      const audioStream = await axios({
         method: "GET",
+        url: picked.previewUrl,
         responseType: "stream"
       });
 
-      const writer = fs.createWriteStream(filePath);
-      response.data.pipe(writer);
+      api.setMessageReaction("✅", messageID, () => {}, true);
 
-      writer.on("finish", async () => {
-        api.sendMessage(
-          {
-            body: "🎶 Hᴇʀᴇ's ʏᴏᴜʀ sᴏɴɢ 🎧",
-            attachment: fs.createReadStream(filePath)
-          },
-          threadID,
-          async () => {
-            fs.unlinkSync(filePath);
-          },
-          messageID
-        );
-      });
-
-      writer.on("error", (err) => {
-        console.error("Error writing file:", err);
-        api.sendMessage("❌ Fᴀɪʟᴇᴅ ᴛᴏ sᴇɴᴅ sᴏɴɢ!", threadID, messageID);
-      });
-
+      return api.sendMessage(
+        {
+          body: `🎵 ${picked.trackName}\n👤 ${picked.artistName}`,
+          attachment: audioStream.data
+        },
+        threadID,
+        messageID
+      );
     } catch (err) {
-      console.error("Download error:", err);
-      api.sendMessage("⚠️ Fᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ sᴏɴɢ!", threadID, messageID);
+      console.error("GAN CMD ERROR:", err);
+      api.setMessageReaction("❌", messageID, () => {}, true);
+      return api.sendMessage("⚠️ Online theke gan ante somossa hocche.", threadID, messageID);
     }
   }
 };
+                            
