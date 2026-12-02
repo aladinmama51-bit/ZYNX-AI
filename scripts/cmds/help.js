@@ -7,9 +7,9 @@ module.exports = {
     name: "help",
     aliases: ["menu", "commands"],
     version: "6.5",
-    author: "Zynx",
+    author: "ARK",
     shortDescription: "Show all commands",
-    longDescription: "Show all commands in Zynx UI",
+    longDescription: "Show all commands in ARK",
     category: "system",
     guide: "{pn}help [command name]"
   },
@@ -70,7 +70,7 @@ module.exports = {
 
       const infoMsg =
 `╭━━━━━━━━━━━━━━━━━━╮
-   ✧ 𝐙𝐘𝐍𝐗 𝐂𝐌𝐃 𝐈𝐍𝐅𝐎 ✧
+   ✧ ARK 𝐂𝐌𝐃 𝐈𝐍𝐅𝐎 ✧
 ╰━━━━━━━━━━━━━━━━━━╯
 
 ❖ Name      : ${fancyFont(cmd.config.name)}
@@ -86,7 +86,7 @@ module.exports = {
 ✧ Description:
 ${cmd.config.longDescription || cmd.config.shortDescription || "No description"}
 
-⌁ 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐙𝐘𝐍𝐗`;
+⌁ 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 ARK`;
 
       return message.reply(infoMsg);
     }
@@ -101,12 +101,12 @@ ${cmd.config.longDescription || cmd.config.shortDescription || "No description"}
 
     let msg =
 `╭━━━━━━━━━━━━━━━━━━╮
-     ✧ 𝐙𝐘𝐍𝐗 𝐌𝐄𝐍𝐔 ✧
+     ✧ ARK 𝐌𝐄𝐍𝐔 ✧
 ╰━━━━━━━━━━━━━━━━━━╯
 
 ❖ Prefix  : ${prefix}
 ❖ Commands: ${allCommands.size}
-❖ System  : 𝐙𝐘𝐍𝐗
+❖ System  : ARK
 
 `;
 
@@ -125,7 +125,7 @@ ${cmd.config.longDescription || cmd.config.shortDescription || "No description"}
     msg += `
 ╭━━━━━━━━━━━━━━━━━━╮
 ⌁ ${prefix}help <command>
-⌁ 𝐙𝐘𝐍𝐗 AI
+⌁ ARK AI
 ╰━━━━━━━━━━━━━━━━━━╯`;
 
     const gifURLs = [
