@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "owner",
     version: "2.0.0",
-    author: "Zynx",
+    author: "ARK",
     role: 0,
     shortDescription: "Stylish owner information",
     category: "Information",
