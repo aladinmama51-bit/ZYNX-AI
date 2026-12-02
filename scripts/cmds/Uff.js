@@ -9,7 +9,7 @@ module.exports = {
     name: "uff",
     aliases: [],
     author: "ZYNX",
-    version: "1.1",
+    version: "1.2",
     countDown: 5,
     role: 2,
     shortDescription: {
@@ -24,47 +24,65 @@ module.exports = {
     }
   },
 
-  onStart: async function ({ message }) {
+  onStart: async function ({ api, event, message }) {
     const cacheDir = path.join(__dirname, "cache");
-    const tempVideoPath = path.join(cacheDir, `uff_${Date.now()}_${Math.floor(Math.random() * 1000)}.mp4`);
+    const tempVideoPath = path.join(cacheDir, `uff_${Date.now()}.mp4`);
+
+    const sendText = async (text) => {
+      if (message && typeof message.reply === "function") {
+        return message.reply(text);
+      }
+      return api.sendMessage(text, event.threadID, event.messageID);
+    };
 
     try {
       await fs.ensureDir(cacheDir);
 
-      const response = await axios.get(API_URL, { timeout: 20000 });
-      const { videoUrl, likes } = response.data || {};
+      const res = await axios.get(API_URL, { timeout: 15000 });
+      const data = res.data || {};
+
+      // API response-er possible video URL fields check kora
+      const videoUrl =
+        data.url ||
+        data.video ||
+        data.play ||
+        (data.data && (data.data.url || data.data.video || data.data.play));
 
       if (!videoUrl) {
-        return message.reply("❌ No video URL returned by the API.");
+        return await sendText("❌ API theke kono valid video link pawa jayni.");
       }
 
-      const videoResponse = await axios.get(videoUrl, {
-        responseType: "stream",
-        timeout: 30000
+      const videoRes = await axios({
+        method: "GET",
+        url: videoUrl,
+        responseType: "arraybuffer",
+        timeout: 20000
       });
 
-      const writer = fs.createWriteStream(tempVideoPath);
-      videoResponse.data.pipe(writer);
+      await fs.writeFile(tempVideoPath, Buffer.from(videoRes.data));
 
-      await new Promise((resolve, reject) => {
-        writer.on("finish", resolve);
-        writer.on("error", reject);
-        videoResponse.data.on("error", reject);
-      });
-
-      await message.reply({
-        body: likes !== undefined ? `❤️ Likes: ${likes}` : "",
-        attachment: fs.createReadStream(tempVideoPath)
-      });
-    } catch (error) {
-      console.error("Error fetching video:", error.message || error);
-      await message.reply("Sorry, an error occurred while processing your request.");
+      if (message && typeof message.reply === "function") {
+        await message.reply({
+          body: data.title || "🎬 Video",
+          attachment: fs.createReadStream(tempVideoPath)
+        });
+      } else {
+        await api.sendMessage(
+          {
+            body: data.title || "🎬 Video",
+            attachment: fs.createReadStream(tempVideoPath)
+          },
+          event.threadID,
+          event.messageID
+        );
+      }
+    } catch (err) {
+      console.error("UFF CMD ERROR:", err.message || err);
+      await sendText("⚠️ Video anar somoy error hoyeche (API down ba network issue hote pare).");
     } finally {
-      try {
-        if (await fs.pathExists(tempVideoPath)) {
-          await fs.unlink(tempVideoPath);
-        }
-      } catch (_) {}
+      // Temp file clean up
+      await fs.remove(tempVideoPath).catch(() => {});
     }
   }
 };
+        
