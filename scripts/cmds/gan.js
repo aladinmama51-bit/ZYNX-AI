@@ -5,7 +5,7 @@ module.exports = {
     name: "gan",
     version: "1.0.3",
     role: 0,
-    author: "MOHAMMAD AKASH",
+    author: "DANIEL PARK",
     shortDescription: "Play random song directly online 🎶",
     longDescription: "Searches and sends a random song directly from online without manual links",
     category: "media",
