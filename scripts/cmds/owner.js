@@ -19,13 +19,13 @@ module.exports = {
     const ownerText = `
 ╭━━━〔 👑 OWNER PROFILE 〕━━━╮
 ┃
-┃  ✦ Name     : Zynx Shihab
+┃  ✦ Name     : ARK(Daniel Park)
 ┃  ✦ Nickname : Shihab
-┃  ✦ Age      : 20+
-┃  ✦ Status   : Single
-┃  ✦ Role     : Student
-┃  ✦ Study    : 🚯
-┃  ✦ Location : Dhaka - Noagaon
+┃  ✦ Age      : 80+
+┃  ✦ Status   : Single ultra pro max
+┃  ✦ Role     : koitam na 
+┃  ✦ Study    : flirting 
+┃  ✦ Location : Uganda 
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
@@ -45,7 +45,7 @@ module.exports = {
 
     await fs.ensureDir(cacheDir);
 
-    const imgLink = "https://i.imgur.com/1G4ZhU7.jpeg";
+    const imgLink = https://photos.app.goo.gl/eZXXqdKiJGuvsFKt9
 
     const send = () => {
       api.sendMessage(
