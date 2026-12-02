@@ -47,7 +47,7 @@
 
 ## ◈ About
 
-Assalamu Alaikum! **ZYNX AI** is a high-performance, feature-packed Facebook Messenger Bot framework built on top of [Goat Bot V2](https://github.com/ntkhang03/Goat-Bot-V2) by **ntkhang03**, engineered and maintained by **Zynx Shihab**.
+Assalamu Alaikum! **ARK** is a high-performance, feature-packed Facebook Messenger Bot framework built on top of [Goat Bot V2](https://github.com/ntkhang03/Goat-Bot-V2) by **ntkhang03**, engineered and maintained by **Zynx Shihab**.
 
 Packed with **400+ ready-to-use commands**, custom **`node-canvas`** visual cards, automated media downloaders, high-reward economy games, and a custom **`zynx-fca`** core, **ZYNX AI** is built for speed, stability, and 24/7 cloud uptime.
 
