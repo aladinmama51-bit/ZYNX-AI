@@ -63,7 +63,7 @@
   },
   "database": {
     "type": "sqlite",
-    "uriMongodb": "YOUR_MONGODB_URI_HERE",
+    
     "autoSyncWhenStart": false,
     "autoRefreshThreadInfoFirstTime": true,
     "notes": "Recommended using 'mongodb' or 'sqlite'."
