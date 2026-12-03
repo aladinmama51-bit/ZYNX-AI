@@ -63,7 +63,6 @@
   },
   "database": {
     "type": "sqlite",
-    
     "autoSyncWhenStart": false,
     "autoRefreshThreadInfoFirstTime": true,
     "notes": "Recommended using 'mongodb' or 'sqlite'."
@@ -73,8 +72,8 @@
     "gmailAccount": {
       "email": "botofnexxo@gmail.com",
       "clientId": "848792512039-g3mlfd39p9ttu82ga4kahk6kadjr0hcp.apps.googleusercontent.com",
-      "clientSecret": "YOUR_GMAIL_CLIENT_SECRET_HERE",
-      "refreshToken": " ",
+      "clientSecret": "",
+      "refreshToken": "",
       "apiKey": ""
     },
     "gRecaptcha": {
