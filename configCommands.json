@@ -1,47 +1,39 @@
-const fs = require("fs");
-const path = require("path");
-
-const targetPath = path.join(process.cwd(), "configCommands.dev.json");
-
-const validConfig = {
-  commandBanned: {},
-  envGlobal: {
-    weatherApiKey: "d7e795ae6a0d44aaa8abb1a0a7ac19e4",
-    goatbotApikey: ""
+{
+  "commandBanned": {},
+  "envGlobal": {
+    "weatherApiKey": "d7e795ae6a0d44aaa8abb1a0a7ac19e4",
+    "goatbotApikey": ""
   },
-  envCommands: {
-    daily: {
-      rewardDay1: {
-        coin: 100,
-        exp: 10
+  "envCommands": {
+    "daily": {
+      "rewardDay1": {
+        "coin": 100,
+        "exp": 10
       },
-      rewardFirstDay: {
-        coin: 100,
-        exp: 10
+      "rewardFirstDay": {
+        "coin": 100,
+        "exp": 10
       }
     },
-    notification: {
-      delayPerGroup: 250
+    "notification": {
+      "delayPerGroup": 250
     },
-    rank: {
-      deltaNext: 5
+    "rank": {
+      "deltaNext": 5
     },
-    rankup: {
-      deltaNext: 5
+    "rankup": {
+      "deltaNext": 5
     },
-    appstore: {
-      limitResult: 3
+    "appstore": {
+      "limitResult": 3
     },
-    dhbc: {
-      reward: 1000
+    "dhbc": {
+      "reward": 1000
     }
   },
-  envEvents: {
-    logsbot: {
-      allow: true
+  "envEvents": {
+    "logsbot": {
+      "allow": true
     }
   }
-};
-
-fs.writeFileSync(targetPath, JSON.stringify(validConfig, null, 2), "utf8");
-console.log("Fixed configCommands.dev.json successfully.");
+}
