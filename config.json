@@ -93,7 +93,7 @@
     "socket": {
       "enable": true,
       "channelName": "uptime",
-      "verifyToken": ""
+      "verifyToken": "01918302615asd"
     }
   },
   "autoRestart": {
